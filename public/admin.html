@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="wrap admin-box">
+    <div class="top hero-top">
+      <div class="brand only-logo" aria-label="Logo">
+        <div class="logoMark" aria-hidden="true"><span></span><i></i><b></b></div>
+      </div>
+      <a class="btn ghost smallBtn" href="/">User Page</a>
+    </div>
+
+    <div class="card" id="login">
+      <p class="section-title">Admin password</p>
+      <input class="input" id="pass" type="password" placeholder="Enter password">
+      <button class="btn blue full" id="loginBtn" style="margin-top:12px">Login</button>
+      <p class="small">Set password in hosting environment variable: <b>ADMIN_PASSWORD</b></p>
+    </div>
+
+    <div class="card hidden" id="panel">
+      <div class="grid admin-stats">
+        <div class="stat linkStat"><div class="statIcon">🔗</div><div><b id="links">—</b><span>Links</span></div></div>
+        <div class="stat orangeStat"><div class="statIcon">💬</div><div><b id="texts">—</b><span>Texts</span></div></div>
+        <div class="stat greenStat"><div class="statIcon">✓</div><div><b id="done">—</b><span>Done today</span></div></div>
+        <div class="stat pinkStat"><div class="statIcon">▣</div><div><b id="remain">—</b><span>Texts remaining</span></div></div>
+      </div>
+
+      <div class="upload-box">
+        <p class="section-title">☁ Upload / Replace Data (Excel)</p>
+        <input class="input" id="file" type="file" accept=".xlsx,.xls,.csv">
+        <p class="small">Workbook should have sheets named <b>Links</b> and <b>Texts</b>, using column A.</p>
+      </div>
+
+      <div class="row action-row">
+        <button class="btn blue" id="upload">Upload / Replace Data</button>
+        <button class="btn ghost" id="undo">Undo Last Done</button>
+        <button class="btn ghost" id="resetToday">Reset Today</button>
+        <button class="btn red" id="resetAll">Reset All</button><button class="btn copy" id="downloadExcel">Download Excel Report</button>
+      </div>
+
+      <table class="table meta-table"><tbody>
+        <tr><th>Last updated</th><td id="updated">—</td></tr>
+        <tr><th>Admin URL</th><td>/admin</td></tr>
+        <tr><th>User URL</th><td>/</td></tr>
+      </tbody></table>
+
+      <h2>Daily done counter</h2>
+      <p class="small">Shows today and 2 days back. Download report includes up to 1 year back.</p>
+      <div id="dailyReport" class="grid report-grid"></div>
+
+      <h2>Submitted links + content</h2>
+      <p class="small">Shows today and 2 days back on screen. Excel download includes up to 1 year back.</p>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Time</th><th>Day</th><th>Link</th><th>Content</th></tr></thead><tbody id="historyRows"><tr><td colspan="4">No submissions yet.</td></tr></tbody></table></div>
+    </div>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>
